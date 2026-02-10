@@ -1,0 +1,26 @@
+[
+  {
+    "script_id": "class_schedule",
+    "intent": "class_inquiry",
+    "triggers": ["class", "schedule", "when", "what time", "group fitness"],
+    "response_template": "We offer a variety of group fitness classes:\n\n**Morning Classes (6AM-9AM)**\n- Yoga, Spin, HIIT\n\n**Afternoon Classes (12PM-2PM)**\n- Pilates, Boxing, Strength Training\n\n**Evening Classes (5PM-8PM)**\n- Zumba, CrossFit, Meditation\n\nWould you like to book a specific class?",
+    "keywords": ["class", "classes", "schedule", "fitness", "group", "yoga", "spin", "hiit"],
+    "escalation_threshold": 0.3
+  },
+  {
+    "script_id": "class_booking",
+    "intent": "class_booking",
+    "triggers": ["book", "reserve", "sign up for class", "register for class"],
+    "response_template": "I can help you book a class! Which class are you interested in? Please provide the class name and your preferred date/time, and I'll check availability.",
+    "keywords": ["book", "reserve", "register", "sign up", "class booking"],
+    "escalation_threshold": 0.3
+  },
+  {
+    "script_id": "class_cancel",
+    "intent": "class_cancellation",
+    "triggers": ["cancel class", "can't make it", "remove booking"],
+    "response_template": "No problem! Please provide your booking details (class name and date), and I'll cancel it for you. Note: Cancellations within 2 hours of class time may incur a fee.",
+    "keywords": ["cancel class", "remove booking", "can't attend"],
+    "escalation_threshold": 0.3
+  }
+]

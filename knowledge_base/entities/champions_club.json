@@ -1,0 +1,61 @@
+[
+  {
+    "entity_type": "organization",
+    "name": "Champions Club",
+    "attributes": {
+      "description": "Premier fitness and wellness center offering comprehensive health services",
+      "services": ["gym", "personal training", "group classes", "spa", "nutrition counseling"],
+      "locations": ["Main Branch", "Downtown", "Westside"],
+      "hours": "Mon-Fri 5AM-11PM, Sat-Sun 6AM-10PM",
+      "contact_phone": "+1-555-CHAMPS",
+      "contact_email": "info@championsclub.com",
+      "website": "www.championsclub.com"
+    },
+    "metadata": {
+      "last_updated": "2026-02-01",
+      "version": "1.0"
+    }
+  },
+  {
+    "entity_type": "membership",
+    "name": "Basic Membership",
+    "attributes": {
+      "price": "$29.99/month",
+      "features": ["Gym access", "Locker room", "Free WiFi"],
+      "commitment": "Month-to-month",
+      "cancellation": "30-day notice"
+    },
+    "metadata": {
+      "last_updated": "2026-02-01",
+      "version": "1.0"
+    }
+  },
+  {
+    "entity_type": "membership",
+    "name": "Premium Membership",
+    "attributes": {
+      "price": "$59.99/month",
+      "features": ["Gym access", "Group classes", "Personal trainer consultation", "Spa access", "Guest passes"],
+      "commitment": "12-month minimum",
+      "cancellation": "30-day notice after commitment"
+    },
+    "metadata": {
+      "last_updated": "2026-02-01",
+      "version": "1.0"
+    }
+  },
+  {
+    "entity_type": "membership",
+    "name": "VIP Membership",
+    "attributes": {
+      "price": "$99.99/month",
+      "features": ["All Premium features", "Unlimited personal training", "Priority booking", "Exclusive events", "Nutrition planning"],
+      "commitment": "12-month minimum",
+      "cancellation": "30-day notice after commitment"
+    },
+    "metadata": {
+      "last_updated": "2026-02-01",
+      "version": "1.0"
+    }
+  }
+]

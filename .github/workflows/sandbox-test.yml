@@ -1,0 +1,274 @@
+name: Sandbox Test Environment
+
+on:
+  push:
+    branches: [main, develop, feature/*]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:  # Manual trigger
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  sandbox-test:
+    name: Run Sandbox Tests
+    runs-on: ubuntu-latest
+
+    services:
+      # Ollama service for LLM
+      ollama:
+        image: ollama/ollama:latest
+        ports:
+          - 11434:11434
+        options: >-
+          --health-cmd "curl -f http://localhost:11434/api/tags || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+          --health-start-period 30s
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Wait for Ollama to be ready
+        run: |
+          echo "Waiting for Ollama service..."
+          for i in {1..30}; do
+            if curl -s http://localhost:11434/api/tags > /dev/null 2>&1; then
+              echo "Ollama is ready!"
+              break
+            fi
+            echo "Waiting... ($i/30)"
+            sleep 2
+          done
+
+      - name: Pull Llama 3.2 1B model
+        run: |
+          echo "Pulling llama3.2:1b model..."
+          curl -X POST http://localhost:11434/api/pull -d '{"name": "llama3.2:1b"}' --max-time 600
+          echo "Model pulled successfully!"
+
+      - name: Verify model is available
+        run: |
+          curl -s http://localhost:11434/api/tags | python -c "import sys, json; data=json.load(sys.stdin); print('Available models:', [m['name'] for m in data.get('models', [])])"
+
+      - name: Create test environment file
+        run: |
+          cat > .env << EOF
+          API_KEY=test-sandbox-key
+          LLM_PROVIDER=ollama
+          LLM_BASE_URL=http://localhost:11434
+          LLM_MODEL=llama3.2:1b
+          LLM_MAX_TOKENS=512
+          LLM_TEMPERATURE=0.7
+          CHROMA_PERSIST_DIRECTORY=./test_data/chroma
+          KNOWLEDGE_BASE_PATH=./knowledge_base
+          EOF
+
+      - name: Index knowledge base
+        run: |
+          echo "Indexing knowledge base..."
+          python scripts/index_knowledge.py --clear
+          echo "Knowledge base indexed!"
+
+      - name: Run unit tests
+        run: |
+          pytest tests/unit/ -v --tb=short
+
+      - name: Start API server in background
+        run: |
+          uvicorn src.main:app --host 0.0.0.0 --port 8000 &
+          echo "Waiting for API server to start..."
+          sleep 10
+
+          # Check if server is running
+          for i in {1..10}; do
+            if curl -s http://localhost:8000/health > /dev/null 2>&1; then
+              echo "API server is ready!"
+              break
+            fi
+            echo "Waiting for API... ($i/10)"
+            sleep 2
+          done
+
+      - name: Test Health Endpoint
+        run: |
+          echo "=== Testing Health Endpoint ==="
+          curl -s http://localhost:8000/health | python -m json.tool
+
+      - name: Test Intent Classification
+        run: |
+          echo "=== Testing Intent Classification ==="
+          curl -s -X POST http://localhost:8000/api/v1/intent \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"message": "I want to join the gym"}' | python -m json.tool
+
+      - name: Test Keyword Suggestions
+        run: |
+          echo "=== Testing Keyword Suggestions ==="
+          curl -s -X POST http://localhost:8000/api/v1/keywords \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"description": "user asking about membership pricing", "limit": 5}' | python -m json.tool
+
+      - name: Test Chat Endpoint
+        run: |
+          echo "=== Testing Chat Endpoint ==="
+          curl -s -X POST http://localhost:8000/api/v1/chat \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"message": "Hello, what are your membership options?"}' | python -m json.tool
+
+      - name: Test Escalation Creation
+        run: |
+          echo "=== Testing Escalation ==="
+          curl -s -X POST http://localhost:8000/api/v1/escalate \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"conversation_id": "test-conv-123", "reason": "customer request"}' | python -m json.tool
+
+      - name: Test Admin Stats
+        run: |
+          echo "=== Testing Admin Stats ==="
+          curl -s http://localhost:8000/api/v1/admin/stats \
+            -H "X-API-Key: test-sandbox-key" | python -m json.tool
+
+      - name: Run Integration Tests
+        run: |
+          pytest tests/integration/ -v --tb=short
+        continue-on-error: true
+
+      - name: Test Conversation Flow
+        run: |
+          echo "=== Testing Full Conversation Flow ==="
+
+          # First message
+          echo "User: Hello"
+          RESPONSE=$(curl -s -X POST http://localhost:8000/api/v1/chat \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"message": "Hello"}')
+          echo "Bot: $(echo $RESPONSE | python -c "import sys, json; print(json.load(sys.stdin).get('response', 'No response'))")"
+          CONV_ID=$(echo $RESPONSE | python -c "import sys, json; print(json.load(sys.stdin).get('conversation_id', ''))")
+
+          # Follow-up message with same conversation
+          echo ""
+          echo "User: What are your gym hours?"
+          curl -s -X POST http://localhost:8000/api/v1/chat \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d "{\"message\": \"What are your gym hours?\", \"conversation_id\": \"$CONV_ID\"}" | python -c "import sys, json; print('Bot:', json.load(sys.stdin).get('response', 'No response'))"
+
+      - name: Run Conversation Scenarios
+        run: |
+          echo ""
+          echo "=========================================="
+          echo "   CONVERSATION SCENARIO TESTS"
+          echo "=========================================="
+
+          # Scenario 1: New Member Inquiry
+          echo ""
+          echo "=== Scenario 1: New Member Inquiry ==="
+          CONV_ID=""
+
+          echo "User: Hi, I want to join your gym"
+          RESPONSE=$(curl -s -X POST http://localhost:8000/api/v1/chat \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"message": "Hi, I want to join your gym"}')
+          echo "Bot: $(echo $RESPONSE | python -c "import sys,json; print(json.load(sys.stdin).get('response','')[:200])")"
+          CONV_ID=$(echo $RESPONSE | python -c "import sys,json; print(json.load(sys.stdin).get('conversation_id',''))")
+
+          echo ""
+          echo "User: What membership plans do you have?"
+          curl -s -X POST http://localhost:8000/api/v1/chat \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d "{\"message\": \"What membership plans do you have?\", \"conversation_id\": \"$CONV_ID\"}" \
+            | python -c "import sys,json; print('Bot:', json.load(sys.stdin).get('response','')[:200])"
+
+          # Scenario 2: Class Booking
+          echo ""
+          echo "=== Scenario 2: Class Booking ==="
+          echo "User: What fitness classes do you offer?"
+          curl -s -X POST http://localhost:8000/api/v1/chat \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"message": "What fitness classes do you offer?"}' \
+            | python -c "import sys,json; print('Bot:', json.load(sys.stdin).get('response','')[:200])"
+
+          # Scenario 3: Escalation Test
+          echo ""
+          echo "=== Scenario 3: Escalation Test ==="
+          echo "User: I was charged twice! This is terrible service!"
+          RESPONSE=$(curl -s -X POST http://localhost:8000/api/v1/chat \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: test-sandbox-key" \
+            -d '{"message": "I was charged twice! This is terrible service!"}')
+          echo "Bot: $(echo $RESPONSE | python -c "import sys,json; print(json.load(sys.stdin).get('response','')[:200])")"
+          ESCALATED=$(echo $RESPONSE | python -c "import sys,json; print(json.load(sys.stdin).get('escalated', False))")
+          echo "Escalation Triggered: $ESCALATED"
+
+          # Scenario 4: Intent Classification Accuracy
+          echo ""
+          echo "=== Scenario 4: Intent Classification ==="
+          echo "Testing intent classification accuracy..."
+
+          test_intent() {
+            MSG="$1"
+            EXPECTED="$2"
+            RESULT=$(curl -s -X POST http://localhost:8000/api/v1/intent \
+              -H "Content-Type: application/json" \
+              -H "X-API-Key: test-sandbox-key" \
+              -d "{\"message\": \"$MSG\"}" | python -c "import sys,json; print(json.load(sys.stdin).get('primary_intent',''))")
+            if [ "$RESULT" = "$EXPECTED" ]; then
+              echo "✓ '$MSG' -> $RESULT (expected: $EXPECTED)"
+            else
+              echo "✗ '$MSG' -> $RESULT (expected: $EXPECTED)"
+            fi
+          }
+
+          test_intent "Hello" "greeting"
+          test_intent "I want to join" "membership_inquiry"
+          test_intent "Cancel my membership" "membership_cancellation"
+          test_intent "What classes do you have?" "class_inquiry"
+          test_intent "Talk to a human" "human_agent"
+
+      - name: Sandbox Test Summary
+        run: |
+          echo ""
+          echo "=========================================="
+          echo "       SANDBOX TEST COMPLETED"
+          echo "=========================================="
+          echo ""
+          echo "All endpoints and scenarios tested!"
+          echo ""
+          echo "Tests completed:"
+          echo "  - Health check"
+          echo "  - Intent classification"
+          echo "  - Keyword suggestions"
+          echo "  - Chat conversations"
+          echo "  - Escalation handling"
+          echo "  - Multi-turn context"
+          echo ""

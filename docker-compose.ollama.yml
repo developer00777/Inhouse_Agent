@@ -1,0 +1,77 @@
+version: '3.8'
+
+# Docker Compose for CPU-only deployment using Ollama (no GPU required)
+services:
+  # Main API service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: champions-club-api
+    ports:
+      - "8000:8000"
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LLM_PROVIDER=ollama
+      - LLM_BASE_URL=http://ollama:11434
+      - LLM_MODEL=llama3.2:1b
+      - CHROMA_PERSIST_DIRECTORY=/app/data/chroma
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./knowledge_base:/app/knowledge_base
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Ollama service (CPU - no GPU required)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: champions-club-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Model puller (one-time setup)
+  ollama-pull:
+    image: ollama/ollama:latest
+    container_name: champions-club-ollama-pull
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ollama_data:/root/.ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "Pulling llama3.2:1b model..."
+        ollama pull llama3.2:1b
+        echo "Model pull complete!"
+    environment:
+      - OLLAMA_HOST=ollama:11434
+    restart: "no"
+
+volumes:
+  ollama_data:
+  chroma_data:
+
+networks:
+  default:
+    name: champions-club-network

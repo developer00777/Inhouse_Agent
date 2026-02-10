@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champions Club Goa - WhatsApp Bot Flowchart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .flow-line { stroke-dasharray: 5,5; animation: dash 30s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -1000; } }
+        .node { transition: all 0.3s ease; }
+        .node:hover { transform: scale(1.02); filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15)); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="max-w-7xl mx-auto p-6">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-900 to-blue-700 rounded-xl p-6 mb-8 text-white shadow-lg">
+            <h1 class="text-3xl font-bold">Champions Club Goa</h1>
+            <p class="text-blue-200 mt-1">WhatsApp Sales Bot - Visual Flow</p>
+            <div class="flex gap-4 mt-4 text-sm">
+                <span class="bg-blue-800 px-3 py-1 rounded-full">DoubleTick Implementation</span>
+                <span class="bg-blue-800 px-3 py-1 rounded-full">Version 1.0</span>
+                <span class="bg-blue-800 px-3 py-1 rounded-full">February 2026</span>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="bg-white rounded-xl p-4 mb-6 shadow-md flex flex-wrap gap-4 items-center">
+            <span class="font-semibold text-gray-700">Legend:</span>
+            <div class="flex items-center gap-2"><div class="w-4 h-4 bg-blue-500 rounded"></div><span class="text-sm">Bot Message</span></div>
+            <div class="flex items-center gap-2"><div class="w-4 h-4 bg-green-500 rounded"></div><span class="text-sm">User Action/Button</span></div>
+            <div class="flex items-center gap-2"><div class="w-4 h-4 bg-yellow-500 rounded"></div><span class="text-sm">Decision Point</span></div>
+            <div class="flex items-center gap-2"><div class="w-4 h-4 bg-red-500 rounded"></div><span class="text-sm">Human Handoff</span></div>
+            <div class="flex items-center gap-2"><div class="w-4 h-4 bg-purple-500 rounded"></div><span class="text-sm">Payment/Verification</span></div>
+        </div>
+
+        <!-- Flow Stages -->
+        <div class="space-y-8">
+
+            <!-- Stage 1: Welcome -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-blue-900 text-white px-6 py-3 font-semibold">
+                    STAGE 1: Welcome & Initial Qualification
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-col items-center">
+                        <!-- Trigger -->
+                        <div class="node bg-gray-200 rounded-lg px-6 py-3 text-center">
+                            <div class="text-xs text-gray-500 uppercase tracking-wide">Trigger</div>
+                            <div class="font-semibold">User Messages WhatsApp</div>
+                        </div>
+                        <div class="h-8 w-0.5 bg-gray-300"></div>
+
+                        <!-- Welcome Message -->
+                        <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl px-6 py-4 max-w-lg text-center">
+                            <div class="text-xs text-blue-600 uppercase tracking-wide mb-1">Bot Message</div>
+                            <div class="text-sm">"Ahoy! Welcome to Champions Yacht Club Goa - your gateway to unforgettable experiences..."</div>
+                        </div>
+                        <div class="h-8 w-0.5 bg-gray-300"></div>
+
+                        <!-- Buttons -->
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm font-medium cursor-pointer hover:bg-green-200">Book a Yacht</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm font-medium cursor-pointer hover:bg-green-200">Water Sports</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm font-medium cursor-pointer hover:bg-green-200">Check Prices</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm font-medium cursor-pointer hover:bg-green-200">Talk to Team</div>
+                        </div>
+                        <div class="h-8 w-0.5 bg-gray-300"></div>
+
+                        <!-- If Book a Yacht -->
+                        <div class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full mb-4">If "Book a Yacht" selected</div>
+
+                        <!-- Group Size Question -->
+                        <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl px-6 py-4 max-w-lg text-center">
+                            <div class="text-xs text-blue-600 uppercase tracking-wide mb-1">Bot Message</div>
+                            <div class="text-sm">"How many guests will be joining you?"</div>
+                        </div>
+                        <div class="h-8 w-0.5 bg-gray-300"></div>
+
+                        <!-- Group Size Buttons -->
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm font-medium">Just me</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm font-medium">2 guests</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm font-medium">3-4 guests</div>
+                            <div class="node bg-red-100 border-2 border-red-500 rounded-lg px-4 py-2 text-center text-sm font-medium">5+ guests</div>
+                        </div>
+                        <div class="h-4"></div>
+
+                        <!-- Decision -->
+                        <div class="flex gap-8 items-start">
+                            <div class="flex flex-col items-center">
+                                <div class="h-4 w-0.5 bg-gray-300"></div>
+                                <div class="node bg-yellow-100 border-2 border-yellow-500 rounded-lg px-4 py-2 text-center">
+                                    <div class="text-xs text-yellow-700">1-4 Guests</div>
+                                    <div class="font-semibold text-green-600">Continue Bot Flow</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="h-4 w-0.5 bg-gray-300"></div>
+                                <div class="node bg-red-100 border-2 border-red-500 rounded-lg px-4 py-2 text-center pulse">
+                                    <div class="text-xs text-red-700">5+ Guests</div>
+                                    <div class="font-semibold text-red-600">HANDOFF to Manikanthan</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2: Occasion & Date -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-blue-800 text-white px-6 py-3 font-semibold">
+                    STAGE 2: Occasion & Date Capture
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-3 gap-6">
+                        <!-- Occasion -->
+                        <div class="flex flex-col items-center">
+                            <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl px-4 py-3 text-center w-full">
+                                <div class="text-xs text-blue-600 uppercase tracking-wide mb-1">Bot Message</div>
+                                <div class="text-sm">"What's the occasion?"</div>
+                            </div>
+                            <div class="h-4 w-0.5 bg-gray-300"></div>
+                            <div class="grid grid-cols-2 gap-2 w-full">
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Birthday</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Anniversary</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Proposal</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Friends</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Corporate</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Just Cruising</div>
+                            </div>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="flex flex-col items-center">
+                            <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl px-4 py-3 text-center w-full">
+                                <div class="text-xs text-blue-600 uppercase tracking-wide mb-1">Bot Message</div>
+                                <div class="text-sm">"When would you like to sail?"</div>
+                            </div>
+                            <div class="h-4 w-0.5 bg-gray-300"></div>
+                            <div class="grid grid-cols-2 gap-2 w-full">
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Today</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Tomorrow</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">This Weekend</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Pick Date</div>
+                            </div>
+                        </div>
+
+                        <!-- Time -->
+                        <div class="flex flex-col items-center">
+                            <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl px-4 py-3 text-center w-full">
+                                <div class="text-xs text-blue-600 uppercase tracking-wide mb-1">Bot Message</div>
+                                <div class="text-sm">"What time works best?"</div>
+                            </div>
+                            <div class="h-4 w-0.5 bg-gray-300"></div>
+                            <div class="grid grid-cols-2 gap-2 w-full">
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Morning 9-12</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Afternoon 12-4</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center font-semibold bg-green-200">Sunset 4-7 ⭐</div>
+                                <div class="bg-green-100 border border-green-400 rounded px-2 py-1 text-xs text-center">Night 7-10</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3: Budget & Yacht -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-blue-700 text-white px-6 py-3 font-semibold">
+                    STAGE 3: Budget & Yacht Recommendation
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-col items-center">
+                        <!-- Budget Question -->
+                        <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl px-6 py-4 text-center">
+                            <div class="text-xs text-blue-600 uppercase tracking-wide mb-1">Bot Message</div>
+                            <div class="text-sm">"What's your budget for this experience?"</div>
+                        </div>
+                        <div class="h-6 w-0.5 bg-gray-300"></div>
+
+                        <div class="grid grid-cols-4 gap-3 mb-6">
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm">Under ₹20K</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm">₹20K-35K</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm">₹35K-50K</div>
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-lg px-4 py-2 text-center text-sm">Flexible</div>
+                        </div>
+
+                        <div class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full mb-4">Based on budget + group size</div>
+
+                        <!-- Yacht Gallery Cards -->
+                        <div class="grid grid-cols-3 gap-4 w-full max-w-3xl">
+                            <div class="node bg-white border-2 border-blue-300 rounded-xl overflow-hidden shadow-sm">
+                                <div class="h-20 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-2xl">⛵</div>
+                                <div class="p-3">
+                                    <div class="font-semibold">Sea Ray</div>
+                                    <div class="text-xs text-gray-500">Up to 6 guests</div>
+                                    <div class="text-blue-700 font-bold mt-1">₹16,000</div>
+                                    <div class="bg-blue-600 text-white text-xs text-center py-1 rounded mt-2">SELECT</div>
+                                </div>
+                            </div>
+                            <div class="node bg-white border-2 border-blue-300 rounded-xl overflow-hidden shadow-sm">
+                                <div class="h-20 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-2xl">🛥️</div>
+                                <div class="p-3">
+                                    <div class="font-semibold">Nauti Buoy</div>
+                                    <div class="text-xs text-gray-500">Up to 12 guests</div>
+                                    <div class="text-blue-700 font-bold mt-1">₹25,000</div>
+                                    <div class="bg-blue-600 text-white text-xs text-center py-1 rounded mt-2">SELECT</div>
+                                </div>
+                            </div>
+                            <div class="node bg-white border-2 border-blue-300 rounded-xl overflow-hidden shadow-sm">
+                                <div class="h-20 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-2xl">🚢</div>
+                                <div class="p-3">
+                                    <div class="font-semibold">Exotica</div>
+                                    <div class="text-xs text-gray-500">Up to 15 guests</div>
+                                    <div class="text-blue-700 font-bold mt-1">₹32,000</div>
+                                    <div class="bg-blue-600 text-white text-xs text-center py-1 rounded mt-2">SELECT</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4: Upsells -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-blue-600 text-white px-6 py-3 font-semibold">
+                    STAGE 4: Upsell Sequence
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-3 gap-6">
+                        <!-- Water Sports -->
+                        <div class="border rounded-xl p-4">
+                            <div class="text-center font-semibold text-blue-700 mb-3">4.1 Water Sports</div>
+                            <div class="space-y-2">
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">Jet Ski</div>
+                                    <div class="text-gray-500">₹2,500/person</div>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">Banana Boat</div>
+                                    <div class="text-gray-500">₹1,500/person</div>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">Bumper Ride</div>
+                                    <div class="text-gray-500">₹1,200/person</div>
+                                </div>
+                                <div class="bg-gray-100 border border-gray-300 rounded-lg p-2 text-xs text-center">Skip</div>
+                            </div>
+                        </div>
+
+                        <!-- F&B -->
+                        <div class="border rounded-xl p-4">
+                            <div class="text-center font-semibold text-blue-700 mb-3">4.2 F&B Packages</div>
+                            <div class="space-y-2">
+                                <div class="bg-orange-50 border border-orange-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">Snacks & Drinks</div>
+                                    <div class="text-gray-500">₹2,500</div>
+                                </div>
+                                <div class="bg-orange-50 border border-orange-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">BBQ Package</div>
+                                    <div class="text-gray-500">₹4,500</div>
+                                </div>
+                                <div class="bg-orange-50 border border-orange-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">Premium Bar</div>
+                                    <div class="text-gray-500">₹8,000</div>
+                                </div>
+                                <div class="bg-gray-100 border border-gray-300 rounded-lg p-2 text-xs text-center">No F&B</div>
+                            </div>
+                        </div>
+
+                        <!-- Extras -->
+                        <div class="border rounded-xl p-4">
+                            <div class="text-center font-semibold text-blue-700 mb-3">4.3 Experience Extras</div>
+                            <div class="space-y-2">
+                                <div class="bg-purple-50 border border-purple-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">Photography</div>
+                                    <div class="text-gray-500">₹3,000</div>
+                                </div>
+                                <div class="bg-purple-50 border border-purple-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">Decoration</div>
+                                    <div class="text-gray-500">₹2,500-4,000</div>
+                                </div>
+                                <div class="bg-purple-50 border border-purple-200 rounded-lg p-2 text-xs">
+                                    <div class="font-medium">DJ Setup</div>
+                                    <div class="text-gray-500">₹4,000</div>
+                                </div>
+                                <div class="bg-gray-100 border border-gray-300 rounded-lg p-2 text-xs text-center">Skip Extras</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 5: Summary -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-blue-500 text-white px-6 py-3 font-semibold">
+                    STAGE 5: Special Requests & Summary
+                </div>
+                <div class="p-6">
+                    <div class="flex gap-6">
+                        <div class="flex-1">
+                            <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl p-4">
+                                <div class="text-xs text-blue-600 uppercase tracking-wide mb-2">Special Requests</div>
+                                <div class="text-sm text-gray-700">"Any special requests? (Dietary, music, accessibility, surprises)"</div>
+                                <div class="flex gap-2 mt-3">
+                                    <div class="bg-green-100 border border-green-400 rounded px-3 py-1 text-xs">Type request</div>
+                                    <div class="bg-green-100 border border-green-400 rounded px-3 py-1 text-xs">No requests</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="node bg-blue-100 border-2 border-blue-500 rounded-xl p-4">
+                                <div class="text-xs text-blue-600 uppercase tracking-wide mb-2">Booking Summary</div>
+                                <div class="bg-white rounded p-3 text-xs space-y-1">
+                                    <div>🛥️ Yacht: {{yacht_name}}</div>
+                                    <div>👥 Guests: {{guest_count}}</div>
+                                    <div>📅 Date: {{booking_date}}</div>
+                                    <div>⏰ Time: {{time_slot}}</div>
+                                    <div class="border-t pt-2 mt-2 font-bold">TOTAL: ₹{{total_amount}}</div>
+                                </div>
+                                <div class="flex gap-2 mt-3">
+                                    <div class="bg-green-200 border border-green-500 rounded px-3 py-1 text-xs font-semibold">Confirm & Pay</div>
+                                    <div class="bg-yellow-100 border border-yellow-400 rounded px-3 py-1 text-xs">Modify</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 6: Payment -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-purple-700 text-white px-6 py-3 font-semibold">
+                    STAGE 6: Payment & Confirmation
+                </div>
+                <div class="p-6">
+                    <div class="flex gap-6 items-start">
+                        <div class="flex-1 flex flex-col items-center">
+                            <div class="node bg-purple-100 border-2 border-purple-500 rounded-xl p-4 text-center">
+                                <div class="text-xs text-purple-600 uppercase tracking-wide mb-2">Payment Request</div>
+                                <div class="text-sm">"Pay advance of ₹{{advance}}"</div>
+                                <div class="mt-3 bg-white p-4 rounded border-2 border-dashed border-purple-300">
+                                    <div class="text-4xl">📱</div>
+                                    <div class="text-xs text-gray-500 mt-1">UPI QR Code</div>
+                                </div>
+                                <div class="text-xs mt-2 text-gray-500">UPI ID: championsclub@upi</div>
+                            </div>
+                            <div class="h-4 w-0.5 bg-gray-300"></div>
+                            <div class="text-xs bg-gray-100 px-3 py-1 rounded-full">User shares screenshot</div>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="text-2xl">→</div>
+                        </div>
+
+                        <div class="flex-1 flex flex-col items-center">
+                            <div class="node bg-yellow-100 border-2 border-yellow-500 rounded-xl p-4 text-center">
+                                <div class="text-xs text-yellow-700 uppercase tracking-wide mb-2">Team Verification</div>
+                                <div class="text-sm font-semibold">Accounts Team</div>
+                                <div class="text-xs text-gray-500 mt-1">Verifies payment screenshot</div>
+                            </div>
+                            <div class="h-4 w-0.5 bg-gray-300"></div>
+                            <div class="text-xs bg-gray-100 px-3 py-1 rounded-full">Once verified</div>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="text-2xl">→</div>
+                        </div>
+
+                        <div class="flex-1 flex flex-col items-center">
+                            <div class="node bg-green-100 border-2 border-green-500 rounded-xl p-4 text-center">
+                                <div class="text-xs text-green-700 uppercase tracking-wide mb-2">Confirmation</div>
+                                <div class="text-lg">✅</div>
+                                <div class="text-sm font-semibold">BOOKING CONFIRMED!</div>
+                                <div class="text-xs text-gray-500 mt-1">ID: CYC-GOA-XXXXX</div>
+                                <div class="text-xs text-gray-500">Location + Contact sent</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Handoff Section -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-red-600 text-white px-6 py-3 font-semibold">
+                    HANDOFF TRIGGERS - Route to Human Agent
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="node bg-red-50 border-2 border-red-400 rounded-xl p-4">
+                            <div class="font-semibold text-red-700 mb-2">5+ Guests</div>
+                            <div class="text-sm text-gray-600">Large group inquiry</div>
+                            <div class="mt-3 bg-red-100 rounded px-3 py-2 text-sm">
+                                <span class="font-semibold">→ Manikanthan</span>
+                                <div class="text-xs text-gray-500">Primary handler</div>
+                            </div>
+                        </div>
+                        <div class="node bg-red-50 border-2 border-red-400 rounded-xl p-4">
+                            <div class="font-semibold text-red-700 mb-2">Super Yacht</div>
+                            <div class="text-sm text-gray-600">Premium vessel inquiry</div>
+                            <div class="mt-3 bg-red-100 rounded px-3 py-2 text-sm">
+                                <span class="font-semibold">→ Farrah</span>
+                                <div class="text-xs text-gray-500">Luxury specialist</div>
+                            </div>
+                        </div>
+                        <div class="node bg-red-50 border-2 border-red-400 rounded-xl p-4">
+                            <div class="font-semibold text-red-700 mb-2">Corporate/Events</div>
+                            <div class="text-sm text-gray-600">Business bookings</div>
+                            <div class="mt-3 bg-red-100 rounded px-3 py-2 text-sm">
+                                <span class="font-semibold">→ Manikanthan</span>
+                                <div class="text-xs text-gray-500">Events coordinator</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-gray-500 text-sm">
+            <p>Champions Club Goa - WhatsApp Sales Bot Flowchart</p>
+            <p>For DoubleTick Implementation | Version 1.0 | February 2026</p>
+        </div>
+    </div>
+</body>
+</html>

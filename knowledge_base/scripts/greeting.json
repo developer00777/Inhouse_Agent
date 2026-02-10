@@ -1,0 +1,18 @@
+[
+  {
+    "script_id": "greeting_welcome",
+    "intent": "greeting",
+    "triggers": ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"],
+    "response_template": "Hello! Welcome to Champions Club. I'm your virtual assistant. How can I help you today? You can ask about memberships, class schedules, or any other questions.",
+    "keywords": ["hi", "hello", "hey", "greet", "welcome"],
+    "escalation_threshold": 0.3
+  },
+  {
+    "script_id": "greeting_returning",
+    "intent": "greeting",
+    "triggers": ["back", "returning", "again"],
+    "response_template": "Welcome back to Champions Club! Great to see you again. What can I assist you with today?",
+    "keywords": ["back", "return", "again"],
+    "escalation_threshold": 0.3
+  }
+]

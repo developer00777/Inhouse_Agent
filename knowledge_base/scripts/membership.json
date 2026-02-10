@@ -1,0 +1,26 @@
+[
+  {
+    "script_id": "membership_inquiry",
+    "intent": "membership_inquiry",
+    "triggers": ["membership", "join", "sign up", "pricing", "cost", "how much"],
+    "response_template": "We offer three membership tiers:\n\n1. **Basic** - $29.99/month: Gym access, locker room, WiFi\n2. **Premium** - $59.99/month: All Basic features + group classes, trainer consultation, spa access\n3. **VIP** - $99.99/month: All Premium features + unlimited personal training, priority booking\n\nWould you like more details about any specific membership?",
+    "keywords": ["membership", "join", "price", "cost", "sign up", "register", "subscribe"],
+    "escalation_threshold": 0.3
+  },
+  {
+    "script_id": "membership_cancel",
+    "intent": "membership_cancellation",
+    "triggers": ["cancel", "end membership", "stop", "terminate"],
+    "response_template": "I understand you're considering cancelling your membership. Our cancellation policy requires 30-day notice. Would you like me to connect you with a member services representative who can assist with your cancellation and discuss any concerns?",
+    "keywords": ["cancel", "cancellation", "end", "stop", "terminate", "quit"],
+    "escalation_threshold": 0.6
+  },
+  {
+    "script_id": "membership_upgrade",
+    "intent": "membership_upgrade",
+    "triggers": ["upgrade", "change plan", "better membership", "more features"],
+    "response_template": "Great choice! Upgrading your membership unlocks more benefits. Based on your current plan, here are your upgrade options. Would you like me to explain the additional features you'll get?",
+    "keywords": ["upgrade", "change", "better", "premium", "vip"],
+    "escalation_threshold": 0.3
+  }
+]

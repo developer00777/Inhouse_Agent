@@ -1,0 +1,44 @@
+[
+  {
+    "rule_id": "angry_customer",
+    "triggers": ["angry", "furious", "terrible", "worst", "hate", "sue", "lawyer", "unacceptable"],
+    "priority": "high",
+    "routing": "senior_support"
+  },
+  {
+    "rule_id": "billing_dispute",
+    "triggers": ["overcharged", "wrong charge", "unauthorized", "fraud", "stolen", "refund denied"],
+    "priority": "high",
+    "routing": "billing_team"
+  },
+  {
+    "rule_id": "cancellation_request",
+    "triggers": ["cancel membership", "end subscription", "want to leave", "terminate account"],
+    "priority": "medium",
+    "routing": "retention_team"
+  },
+  {
+    "rule_id": "medical_emergency",
+    "triggers": ["emergency", "injured", "hurt", "ambulance", "hospital", "accident"],
+    "priority": "critical",
+    "routing": "emergency_contact"
+  },
+  {
+    "rule_id": "human_request",
+    "triggers": ["talk to human", "real person", "speak to someone", "agent please", "representative"],
+    "priority": "medium",
+    "routing": "general_support"
+  },
+  {
+    "rule_id": "repeated_failure",
+    "triggers": ["already tried", "third time", "keeps failing", "not helping", "useless bot"],
+    "priority": "high",
+    "routing": "senior_support"
+  },
+  {
+    "rule_id": "complex_inquiry",
+    "triggers": ["corporate membership", "partnership", "bulk discount", "business account", "sponsorship"],
+    "priority": "medium",
+    "routing": "sales_team"
+  }
+]

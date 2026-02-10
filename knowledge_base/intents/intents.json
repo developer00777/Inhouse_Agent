@@ -1,0 +1,79 @@
+[
+  {
+    "intent_id": "greeting",
+    "name": "Greeting",
+    "keywords": ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "howdy", "greetings"],
+    "suggested_responses": ["Hello! Welcome to Champions Club.", "Hi there! How can I help you today?"],
+    "confidence_boost": 0.1
+  },
+  {
+    "intent_id": "farewell",
+    "name": "Farewell",
+    "keywords": ["bye", "goodbye", "see you", "later", "take care", "thanks bye"],
+    "suggested_responses": ["Goodbye! Have a great workout!", "Thanks for chatting! See you at the club!"],
+    "confidence_boost": 0.1
+  },
+  {
+    "intent_id": "membership_inquiry",
+    "name": "Membership Inquiry",
+    "keywords": ["membership", "join", "sign up", "pricing", "cost", "plans", "subscribe", "register"],
+    "suggested_responses": ["Let me tell you about our membership options."],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "membership_cancellation",
+    "name": "Membership Cancellation",
+    "keywords": ["cancel", "end membership", "stop", "terminate", "quit", "leave"],
+    "suggested_responses": ["I understand. Let me help with your cancellation request."],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "class_inquiry",
+    "name": "Class Inquiry",
+    "keywords": ["class", "classes", "schedule", "fitness", "yoga", "spin", "workout", "training"],
+    "suggested_responses": ["Here's our class schedule."],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "class_booking",
+    "name": "Class Booking",
+    "keywords": ["book", "reserve", "sign up", "register", "spot", "enroll"],
+    "suggested_responses": ["I can help you book a class."],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "hours_inquiry",
+    "name": "Hours Inquiry",
+    "keywords": ["hours", "open", "close", "when", "time", "schedule"],
+    "suggested_responses": ["Our hours are Mon-Fri 5AM-11PM, Sat-Sun 6AM-10PM."],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "location_inquiry",
+    "name": "Location Inquiry",
+    "keywords": ["location", "where", "address", "directions", "branch", "nearest"],
+    "suggested_responses": ["We have three locations: Main Branch, Downtown, and Westside."],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "billing_inquiry",
+    "name": "Billing Inquiry",
+    "keywords": ["bill", "billing", "charge", "payment", "invoice", "refund", "money"],
+    "suggested_responses": ["Let me help with your billing question."],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "support_request",
+    "name": "Support Request",
+    "keywords": ["help", "support", "issue", "problem", "broken", "not working", "error"],
+    "suggested_responses": ["I'm here to help. What issue are you experiencing?"],
+    "confidence_boost": 0.0
+  },
+  {
+    "intent_id": "human_agent",
+    "name": "Human Agent Request",
+    "keywords": ["human", "agent", "person", "representative", "real person", "speak to someone"],
+    "suggested_responses": ["I'll connect you with a team member right away."],
+    "confidence_boost": 0.2
+  }
+]

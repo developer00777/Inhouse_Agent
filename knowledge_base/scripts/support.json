@@ -1,0 +1,26 @@
+[
+  {
+    "script_id": "support_general",
+    "intent": "support_request",
+    "triggers": ["help", "support", "issue", "problem", "not working"],
+    "response_template": "I'm sorry to hear you're having an issue. Could you please describe the problem in more detail? I'll do my best to help, or connect you with the right team member.",
+    "keywords": ["help", "support", "issue", "problem", "assist"],
+    "escalation_threshold": 0.5
+  },
+  {
+    "script_id": "support_billing",
+    "intent": "billing_inquiry",
+    "triggers": ["bill", "charge", "payment", "invoice", "charged twice"],
+    "response_template": "For billing-related questions, I can help with general information. For specific account inquiries or disputes, I'll need to connect you with our billing team. What would you like to know?",
+    "keywords": ["bill", "billing", "charge", "payment", "invoice", "refund"],
+    "escalation_threshold": 0.7
+  },
+  {
+    "script_id": "support_feedback",
+    "intent": "feedback",
+    "triggers": ["feedback", "suggestion", "complaint", "compliment"],
+    "response_template": "Thank you for wanting to share your feedback! We value your input. Please share your thoughts, and I'll make sure they reach the right team.",
+    "keywords": ["feedback", "suggestion", "complaint", "compliment", "improve"],
+    "escalation_threshold": 0.4
+  }
+]
