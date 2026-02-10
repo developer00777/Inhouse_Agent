@@ -1,12 +1,13 @@
 """Main agent orchestrator."""
 
+import json
 import logging
 import uuid
 from typing import Any
 
+from src.agent.escalation_manager import EscalationManager
 from src.agent.intent_classifier import IntentClassifier
 from src.agent.llm_client import LLMClient, get_llm_client
-from src.agent.escalation_manager import EscalationManager
 from src.rag.retriever import ContextRetriever
 from src.rag.vector_store import VectorStore
 
@@ -85,7 +86,7 @@ class AgentCore:
         if should_escalate:
             logger.info(f"Escalation triggered: {escalation_info}")
             # Create escalation but still try to respond
-            escalation = self.escalation_manager.create_escalation(
+            self.escalation_manager.create_escalation(
                 conversation_id=conv_id,
                 reason=escalation_info.get("trigger", "unknown"),
                 context=history + [{"role": "user", "content": message}],
@@ -150,9 +151,8 @@ class AgentCore:
             metadata = doc.get("metadata", {})
             keywords_str = metadata.get("keywords", "[]")
             try:
-                import json
                 keywords = json.loads(keywords_str) if isinstance(keywords_str, str) else keywords_str
-            except:
+            except (json.JSONDecodeError, TypeError):
                 keywords = []
 
             for keyword in keywords:
@@ -170,9 +170,8 @@ class AgentCore:
             metadata = doc.get("metadata", {})
             keywords_str = metadata.get("keywords", "[]")
             try:
-                import json
                 keywords = json.loads(keywords_str) if isinstance(keywords_str, str) else keywords_str
-            except:
+            except (json.JSONDecodeError, TypeError):
                 keywords = []
 
             for keyword in keywords:

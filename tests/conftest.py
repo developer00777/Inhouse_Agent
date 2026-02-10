@@ -1,6 +1,7 @@
 """Pytest configuration and fixtures."""
 
 import os
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -9,8 +10,8 @@ os.environ["API_KEY"] = "test-api-key"
 os.environ["LLM_BASE_URL"] = "http://localhost:8001/v1"
 os.environ["CHROMA_PERSIST_DIRECTORY"] = "./test_data/chroma"
 
-from src.main import app
-from src.config import get_settings
+from src.config import get_settings  # noqa: E402
+from src.main import app  # noqa: E402
 
 
 @pytest.fixture

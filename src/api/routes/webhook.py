@@ -2,11 +2,10 @@
 
 import logging
 
-from fastapi import APIRouter, Request, HTTPException, Header
-from typing import Any
+from fastapi import APIRouter, Header, HTTPException, Request
 
-from src.models.schemas import WebhookResponse
 from src.agent.core import get_agent_core
+from src.models.schemas import WebhookResponse
 from src.services.doubletick_client import get_doubletick_client
 
 logger = logging.getLogger(__name__)

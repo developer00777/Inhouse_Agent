@@ -1,6 +1,5 @@
 """Escalation management for human handoff."""
 
-import json
 import logging
 import uuid
 from datetime import datetime

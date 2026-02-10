@@ -6,8 +6,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.api.routes import chat, health, intent, keywords, escalate, webhook, admin
 from src.api.middleware import APIKeyMiddleware
+from src.api.routes import admin, chat, escalate, health, intent, keywords, webhook
 from src.config import get_settings
 from src.rag.vector_store import VectorStore
 

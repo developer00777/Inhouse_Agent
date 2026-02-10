@@ -4,9 +4,9 @@ import json
 import logging
 from typing import Any
 
+from ingestion.loader import DataLoader
 from src.rag.retriever import ContextRetriever
 from src.rag.vector_store import VectorStore
-from ingestion.loader import DataLoader
 
 logger = logging.getLogger(__name__)
 

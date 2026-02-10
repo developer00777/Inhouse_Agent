@@ -1,13 +1,12 @@
 """Admin endpoints for data ingestion and management."""
 
-from fastapi import APIRouter, Request, HTTPException, UploadFile, File
-from typing import Any
 import json
 
+from fastapi import APIRouter, File, HTTPException, Request, UploadFile
+
+from ingestion.processor import DocumentProcessor
 from src.models.schemas import IngestionRequest, IngestionResponse
 from src.rag.vector_store import VectorStore
-from ingestion.processor import DocumentProcessor
-from ingestion.loader import DataLoader
 
 router = APIRouter()
 
